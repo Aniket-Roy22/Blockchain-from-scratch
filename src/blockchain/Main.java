@@ -13,5 +13,7 @@ public class Main
         chain.addBlock("Block 2");
 
         System.out.println(chain.getChain());
+        if(chain.isValid()) System.out.println("Valid Chain.");
+        else System.out.println("Invalid Chain.");
     }
 }

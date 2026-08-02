@@ -22,6 +22,5 @@ public class Block
         String payload = prevHash + Long.toString(timeStamp) + data;
         String calculatedHash = HashUtil.applySHA256(payload);
         return calculatedHash;
-
     }
 }

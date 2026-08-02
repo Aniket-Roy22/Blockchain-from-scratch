@@ -5,7 +5,7 @@ import com.google.gson.GsonBuilder;
 
 public class Blockchain
 {
-    private final ArrayList<Block> blockchain;
+    private static ArrayList<Block> blockchain;
 
     public Blockchain()
     {
@@ -22,9 +22,33 @@ public class Blockchain
         blockchain.add(new Block(data, prevHash));
     }
 
+    public Boolean isValid()
+    {
+        Block currentBlock, prevBlock;
+
+        for (int i = 1; i < blockchain.size(); i++)
+        {
+            currentBlock = blockchain.get(i);
+            prevBlock = blockchain.get(i-1);
+
+            if(!currentBlock.hash.equals(currentBlock.calculateHash()))
+            {
+                System.out.println("Current hash not equal.");
+                return false;
+            }
+
+            if(!currentBlock.prevHash.equals(prevBlock.hash))
+            {
+                System.out.println("Previous hash not equal.");
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public String getChain()
     {
-        String json = new GsonBuilder().setPrettyPrinting().create().toJson(blockchain);
-        return json;
+        return new GsonBuilder().setPrettyPrinting().create().toJson(blockchain);
     }
 }

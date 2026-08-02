@@ -26,7 +26,7 @@ public class Blockchain
         blockchain.add(block);
     }
 
-    public Boolean isValid()
+    public boolean isValid()
     {
         Block currentBlock, prevBlock;
         String hashTarget = new String(new char[difficulty]).replace('\0', '0');

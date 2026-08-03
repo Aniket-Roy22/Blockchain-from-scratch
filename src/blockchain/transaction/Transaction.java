@@ -1,7 +1,6 @@
 package blockchain.transaction;
 
 import blockchain.crypto.HashUtil;
-
 import java.security.PrivateKey;
 import java.security.PublicKey;
 import java.util.ArrayList;

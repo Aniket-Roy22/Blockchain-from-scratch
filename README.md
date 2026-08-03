@@ -164,7 +164,7 @@ If any block or transaction has been modified, validation fails.
 Clone the repository:
 
 ```bash
-git clone https://github.com/<username>/java-blockchain.git
+git clone https://github.com/Aniket-Roy22/Blockchain-from-scratch.git
 ```
 
 Compile and run the project using your preferred IDE (IntelliJ IDEA recommended) or the Java compiler.

@@ -1,11 +1,10 @@
 package blockchain;
 
-import blockchain.core.Block;
 import blockchain.core.Blockchain;
 
 public class Main
 {
-    static void main(String[] args)
+    static void main()
     {
         Blockchain chain = new Blockchain();
 

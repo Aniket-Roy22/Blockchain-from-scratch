@@ -2,7 +2,6 @@ package blockchain;
 
 import blockchain.core.Block;
 import blockchain.core.Blockchain;
-import blockchain.crypto.HashUtil;
 import blockchain.transaction.Transaction;
 import blockchain.transaction.TransactionOutput;
 import blockchain.wallet.Wallet;
@@ -34,7 +33,7 @@ public class Main
 
         System.out.println("\n-------------------Testing-------------------");
 
-        Block block1 = new Block(genesis.hash);
+        Block block1 = new Block();
         System.out.println("\nWalletA's balance: " + walletA.getBalance());
         System.out.println("\nWalletA sending fund (40) to WalletB...");
         block1.addTxn(walletA.sendFunds(walletB.publicKey, 40f));
@@ -42,14 +41,14 @@ public class Main
         System.out.println("\nWalletA's balance is: " + walletA.getBalance());
         System.out.println("WalletB's balance is: " + walletB.getBalance());
 
-        Block block2 = new Block(block1.hash);
+        Block block2 = new Block();
         System.out.println("\nWalletA Attempting to send more funds (1000) than it has...");
         block2.addTxn(walletA.sendFunds(walletB.publicKey, 1000f));
-        chain.addBlock(block2);
+//        chain.addBlock(block2);
         System.out.println("\nWalletA's balance is: " + walletA.getBalance());
         System.out.println("WalletB's balance is: " + walletB.getBalance());
 
-        Block block3 = new Block(block2.hash);
+        Block block3 = new Block();
         System.out.println("\nWalletB is Attempting to send funds (20) to WalletA...");
         block3.addTxn(walletB.sendFunds( walletA.publicKey, 20));
         chain.addBlock(block3);

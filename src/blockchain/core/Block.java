@@ -13,11 +13,15 @@ public class Block
     private long timeStamp;
     private int nonce;
 
+    public Block()
+    {
+        this.timeStamp = new Date().getTime();
+    }
+
     public Block(String prevHash)
     {
         this.prevHash = prevHash;
         this.timeStamp = new Date().getTime();
-        this.hash = calculateHash();
     }
 
     public String calculateHash()

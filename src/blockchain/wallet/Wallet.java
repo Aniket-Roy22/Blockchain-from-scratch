@@ -53,7 +53,7 @@ public class Wallet
 
             if (UTXO.isMine(publicKey))
             {
-                UTXOs.put(UTXO.id, UTXO);
+                UTXOs.putIfAbsent(UTXO.id, UTXO);
                 total += UTXO.value;
             }
         }

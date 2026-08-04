@@ -11,7 +11,7 @@ public class Blockchain
 {
     private static ArrayList<Block> blockchain;
     public static HashMap<String, TransactionOutput> UTXOs = new HashMap<>();
-    public static int difficulty = 6;
+    public static int difficulty = 5;
     public static float minTxn = 0.1f;
     public static Transaction genesisTxn;
 
@@ -24,9 +24,16 @@ public class Blockchain
     {
         String prevHash;
 
-        if(blockchain.isEmpty()) prevHash = "0";
-        else prevHash = blockchain.getLast().hash;
+        if(blockchain.isEmpty())
+        {
+            block.prevHash = "0";
+        }
+        else
+        {
+            block.prevHash = blockchain.getLast().hash;
+        }
 
+        block.hash = block.calculateHash();
         System.out.println("Mining block...");
         block.mineBlock(difficulty);
         blockchain.add(block);
